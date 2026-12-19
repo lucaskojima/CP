@@ -78,12 +78,12 @@ struct bigint {
   bigint &operator*=(const bigint &b) { return *this = *this * b; }
   friend ostream &operator<<(ostream &out, const bigint &x) {
     for (int i = sz(x.a) - 1; i >= 0; i--)
-      cout << x.a[i];
+      out << x.a[i];
     return out;
   }
   friend istream &operator>>(istream &in, bigint &x) {
     string s;
-    if (in >> s) x = bigint(x);
+    if (in >> s) x = bigint(s);
     return in;
   }
 };
